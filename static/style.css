@@ -1,0 +1,143 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #1e1e24;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+}
+
+#vrmCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    /* Behind UI */
+}
+
+.overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 20px 40px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+#ui-container {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 600px;
+    z-index: 5;
+    background: rgba(20, 20, 25, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.title {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+    text-align: center;
+    color: #ffd1dc;
+    /* Soft pink */
+}
+
+#chat-history {
+    height: 100px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.msg {
+    padding: 8px 12px;
+    border-radius: 12px;
+    max-width: 85%;
+}
+
+.msg.user {
+    background: #4a4e69;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+}
+
+.msg.ai {
+    background: #9a8c98;
+    color: #fff;
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+}
+
+.msg.system {
+    color: #ccc;
+    font-style: italic;
+    text-align: center;
+    align-self: center;
+    background: none;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+}
+
+#userInput {
+    flex: 1;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: background 0.3s;
+}
+
+#userInput:focus {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+#sendBtn {
+    padding: 0 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ff9eaa;
+    color: #333;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.3s;
+}
+
+#sendBtn:hover {
+    background: #ffb6c1;
+    transform: scale(1.05);
+}
+
+#sendBtn:active {
+    transform: scale(0.95);
+}
+
+#sendBtn:disabled {
+    background: #555;
+    cursor: not-allowed;
+    color: #888;
+    transform: none;
+}

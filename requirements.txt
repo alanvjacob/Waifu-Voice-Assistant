@@ -1,0 +1,4 @@
+customtkinter
+edge-tts
+pygame
+nest_asyncio

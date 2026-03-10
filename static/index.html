@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waifu</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ES Modules Import Map for Three.js and VRM -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.154.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.154.0/examples/jsm/",
+                "@pixiv/three-vrm": "https://unpkg.com/@pixiv/three-vrm@2.0.0/lib/three-vrm.module.js"
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div id="loading" class="overlay">
+        <h2>Loading 3D Model...</h2>
+        <p>If you haven't yet, place your downloaded anime girl .vrm file at <code>assets/model.vrm</code>!</p>
+    </div>
+
+    <!-- 3D Canvas -->
+    <canvas id="vrmCanvas"></canvas>
+
+    <!-- Chat Interface Overlay -->
+    <div id="ui-container">
+        <h1 class="title">✨ Waifu ✨</h1>
+        <div id="chat-history"></div>
+
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Ask me absolutely anything..." />
+            <button id="sendBtn">Send</button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
